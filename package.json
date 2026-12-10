@@ -1,0 +1,32 @@
+{
+  "name": "liquid",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "infra:up": "docker compose -f infrastructure/compose.yaml up -d",
+    "infra:down": "docker compose -f infrastructure/compose.yaml down",
+    "dev": "pnpm --parallel --recursive --if-present run dev",
+    "migrate": "pnpm --recursive --if-present run migrate",
+    "test": "pnpm --recursive --if-present run test",
+    "new:service": "tsx scripts/new-service.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.28.0",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.28.0",
+  "type": "module",
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
